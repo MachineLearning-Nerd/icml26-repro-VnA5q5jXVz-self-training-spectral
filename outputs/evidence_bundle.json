@@ -9,8 +9,8 @@
     },
     {
       "path": "STATUS.md",
-      "bytes": 720,
-      "sha256": "800e87de3b26d4276fadae806251a6cb23cdf4f2b7a41587b7dd79fa8e1d9310"
+      "bytes": 771,
+      "sha256": "a71b068f671a5fc96785f0302d985a9a9ca40f5e225a7934db13765ac845df61"
     },
     {
       "path": "sources.json",
@@ -68,5 +68,5 @@
       "sha256": "e5f83933a7eb8351ee9b19cc1b96b28184ce5b95597060460c18fbb0345c280a"
     }
   ],
-  "aggregate_sha256": "9cd6b6ed90364d838d3d00bfd27c418f97b3eca794f8f6fae2cbb0aeca73f3e2"
+  "aggregate_sha256": "04ba083c349bd87646bbfa94a8fa0c4499c3eab5c11e92ed8a4ba26d1f74e922"
 }
