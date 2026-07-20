@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "title": "Repro - Why Self-Training Helps and Hurts: Denoising vs. Signal Forgetting (VnA5q5jXVz)",
+  "emoji": "🎯",
+  "space_id": "DineshAI/VnA5q5jXVz",
+  "paper": {
+    "openreview_id": "VnA5q5jXVz",
+    "arxiv_id": "2602.14029",
+    "title": "Why Self-Training Helps and Hurts: Denoising vs. Signal Forgetting"
+  },
+  "tags": [
+    "icml2026-repro",
+    "paper-VnA5q5jXVz"
+  ],
+  "updated_at": "2026-07-20T08:05:58+00:00",
+  "root": {
+    "slug": "index",
+    "title": "Repro - Why Self-Training Helps and Hurts: Denoising vs. Signal Forgetting (VnA5q5jXVz)",
+    "file": "pages/index.md",
+    "children": [
+      {
+        "slug": "claim-1-deterministic-recursion",
+        "title": "Claim 1 - Deterministic recursion",
+        "file": "pages/claim-1-deterministic-recursion/page.md",
+        "children": []
+      },
+      {
+        "slug": "claim-2-early-stopping",
+        "title": "Claim 2 - Early stopping",
+        "file": "pages/claim-2-early-stopping/page.md",
+        "children": []
+      },
+      {
+        "slug": "claim-3-spectral-filter",
+        "title": "Claim 3 - Spectral filter",
+        "file": "pages/claim-3-spectral-filter/page.md",
+        "children": []
+      },
+      {
+        "slug": "methods",
+        "title": "Methods",
+        "file": "pages/methods/page.md",
+        "children": []
+      },
+      {
+        "slug": "negative-controls",
+        "title": "Negative controls",
+        "file": "pages/negative-controls/page.md",
+        "children": []
+      },
+      {
+        "slug": "conclusion",
+        "title": "Conclusion",
+        "file": "pages/conclusion/page.md",
+        "children": []
+      }
+    ]
+  },
+  "agent_view_tokens": 1432,
+  "revision": "1784534758842600317"
+}

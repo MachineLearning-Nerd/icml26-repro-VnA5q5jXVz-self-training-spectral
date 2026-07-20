@@ -1,0 +1,11 @@
+{
+  "paper": "VnA5q5jXVz",
+  "status": "passed",
+  "claim_outcomes": {
+    "claim_1": "verified",
+    "claim_2": "verified",
+    "claim_3": "verified"
+  },
+  "evidence_bundle_sha256": "97bcee558b8629a39569e86bdcb3c7b3cb66dbcfa41f90ec8804acbf8b6b1d63",
+  "source_tex_sha256": "f59c1df11bd564a79e7962f8b6d4797a65c09d9a8da99c84aeb2c27f0e79bad6"
+}

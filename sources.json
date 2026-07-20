@@ -1,0 +1,15 @@
+{
+  "openreview_id": "VnA5q5jXVz",
+  "title": "Why Self-Training Helps and Hurts: Denoising vs. Signal Forgetting",
+  "arxiv_id": "2602.14029v1",
+  "source_url": "https://export.arxiv.org/e-print/2602.14029v1",
+  "source_tar_sha256": "73686faa098e4f06c784f3f99ecaa46ddbe00b81ea7e284d2862c75dc64fc5e7",
+  "active_tex": "source/arxiv/main_self.tex",
+  "active_tex_sha256": "f59c1df11bd564a79e7962f8b6d4797a65c09d9a8da99c84aeb2c27f0e79bad6",
+  "implementation": "clean-room; the source archive contains no author implementation",
+  "claims": [
+    "Deterministic-equivalent recursion separates prediction risk into systematic signal-forgetting and stochastic denoising terms.",
+    "The denoising-forgetting trade-off produces a U-shaped risk trajectory and a finite optimal early-stopping iteration in the spiked protocol.",
+    "Iteration applies a direction-dependent spectral filter: stronger covariance spikes survive longer than weaker spikes."
+  ]
+}

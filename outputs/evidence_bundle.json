@@ -1,0 +1,72 @@
+{
+  "paper": "VnA5q5jXVz",
+  "kind": "hash-bound local evidence bundle",
+  "records": [
+    {
+      "path": "README.md",
+      "bytes": 1619,
+      "sha256": "0d67668f38c948f65694d5ef93e33d6e9c4d871743566368f11c155b2f1299ce"
+    },
+    {
+      "path": "STATUS.md",
+      "bytes": 720,
+      "sha256": "800e87de3b26d4276fadae806251a6cb23cdf4f2b7a41587b7dd79fa8e1d9310"
+    },
+    {
+      "path": "sources.json",
+      "bytes": 954,
+      "sha256": "dde638de0d6247ae6cda4eca3c61a036f08eba91fd8a6f63b795da2b31bd12be"
+    },
+    {
+      "path": "source/arxiv/main_self.tex",
+      "bytes": 257199,
+      "sha256": "f59c1df11bd564a79e7962f8b6d4797a65c09d9a8da99c84aeb2c27f0e79bad6"
+    },
+    {
+      "path": "repro/requirements.txt",
+      "bytes": 27,
+      "sha256": "55325b1a692d43bede642709b630d4bab19e8f1a6ce1e09bfed64b1847180f8c"
+    },
+    {
+      "path": "repro/src/verify_self_training.py",
+      "bytes": 11565,
+      "sha256": "3232e2f31a1b2bab82b24096a7fd91f09a980686b8fa2d400809d094e07fa019"
+    },
+    {
+      "path": "repro/src/build_evidence_bundle.py",
+      "bytes": 1482,
+      "sha256": "dc5cc5a414da89fc0fc3402846bb78430bf1ccd3456690b0bdefa88b27c5633c"
+    },
+    {
+      "path": "repro/src/publication_gate.py",
+      "bytes": 3632,
+      "sha256": "54fe8550b6e35b648a797b72377872a84a004c7729f0cbcebd41ed87d3540aa3"
+    },
+    {
+      "path": "repro/tests/test_self_training.py",
+      "bytes": 1929,
+      "sha256": "e08a32f3050b67c7a77a7607e2ae6a15d77b31a6bf823cd4b40bf2f3a71f0ae3"
+    },
+    {
+      "path": "outputs/independent_verification.json",
+      "bytes": 2122,
+      "sha256": "766a403997b63acd519f4f01fc8e75dc0a5e255800bddd6f8286ca9d3c480c84"
+    },
+    {
+      "path": "outputs/risk_trajectories.csv",
+      "bytes": 4974,
+      "sha256": "b8882c8f65c8f8a9e8f39cac1927da82085a5361324f6f99d9e10bc0ccbd759b"
+    },
+    {
+      "path": ".trackio/metadata.json",
+      "bytes": 670,
+      "sha256": "76823720b1cd96798c934ba5194e19c864d442abaccc4a217796a0d2a5d0de0b"
+    },
+    {
+      "path": ".trackio/logbook/pages/conclusion/page.md",
+      "bytes": 1070,
+      "sha256": "e5f83933a7eb8351ee9b19cc1b96b28184ce5b95597060460c18fbb0345c280a"
+    }
+  ],
+  "aggregate_sha256": "57ed8379c8ebd84b980b6624a509ab5aff0222a3ffa1b53c09b756505d374851"
+}

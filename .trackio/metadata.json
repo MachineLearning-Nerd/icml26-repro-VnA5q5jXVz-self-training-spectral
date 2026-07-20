@@ -1,0 +1,23 @@
+{
+  "space_id": "DineshAI/VnA5q5jXVz",
+  "emoji": "🎯",
+  "created_at": "2026-07-20T08:03:08+00:00",
+  "paper": {
+    "openreview_id": "VnA5q5jXVz",
+    "arxiv_id": "2602.14029",
+    "title": "Why Self-Training Helps and Hurts: Denoising vs. Signal Forgetting"
+  },
+  "tags": [
+    "icml2026-repro",
+    "paper-VnA5q5jXVz"
+  ],
+  "last_page": "claim-2-early-stopping",
+  "local_path_artifacts": [
+    {
+      "path": "outputs/risk_trajectories.csv",
+      "abs_path": "/home/dineshai/Drives/Code/AllCode/ReproduceICML/papers/icml26-repro-VnA5q5jXVz-self-training-spectral/outputs/risk_trajectories.csv",
+      "size": 4974,
+      "artifact_type": "dataset"
+    }
+  ]
+}

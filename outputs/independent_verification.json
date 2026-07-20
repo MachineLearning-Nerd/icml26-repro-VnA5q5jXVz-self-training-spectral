@@ -1,0 +1,72 @@
+{
+  "paper": "VnA5q5jXVz",
+  "protocol": {
+    "n": 500,
+    "p": 1000,
+    "trials_per_spike": 10,
+    "iterations": 15,
+    "noise_std": 1.0,
+    "source_scope": "Appendix spiked-covariance protocol; clean-room minimum-norm projections"
+  },
+  "claim_1_deterministic_recursion": {
+    "cells": 200000,
+    "max_recurrence_vs_closed_form_error": 1.4210854715202004e-14,
+    "bias_monotonicity_violations": 0,
+    "convergence_condition_violations": 0,
+    "strong_to_weak_survival_violations": 0,
+    "no_signal_geometric_control_max_error": 3.469446951953614e-18,
+    "isotropic_increment_sign_changes": 0
+  },
+  "claim_2_early_stopping": {
+    "5": {
+      "theory_argmin": 1,
+      "population_argmin": 1,
+      "trajectory_correlation": 0.9999237183435402,
+      "heldout_trajectory_correlation": 0.9999155875877049,
+      "max_population_relative_error": 0.030694461567273307
+    },
+    "25": {
+      "theory_argmin": 2,
+      "population_argmin": 2,
+      "trajectory_correlation": 0.9999270253026139,
+      "heldout_trajectory_correlation": 0.9999036444882194,
+      "max_population_relative_error": 0.049342970461236875
+    },
+    "100": {
+      "theory_argmin": 3,
+      "population_argmin": 3,
+      "trajectory_correlation": 0.9998267437933799,
+      "heldout_trajectory_correlation": 0.9997785007091502,
+      "max_population_relative_error": 0.026724614744532034
+    }
+  },
+  "claim_3_spectral_filter": {
+    "spikes": [
+      100.0,
+      25.0,
+      5.0,
+      1.2
+    ],
+    "iterations": 10,
+    "trials": 40,
+    "observed_retention": [
+      0.9063546295065736,
+      0.6750329240625568,
+      0.15805544559924029,
+      0.00478762043270736
+    ],
+    "theoretical_retention": [
+      0.9052869546929833,
+      0.6755641688257991,
+      0.1615055828898458,
+      0.0023312328394264987
+    ],
+    "strict_observed_ordering": true,
+    "log_absolute_retention_correlation": 0.9989658126926335
+  },
+  "artifacts": {
+    "risk_trajectories_csv": "outputs/risk_trajectories.csv",
+    "sha256": "b8882c8f65c8f8a9e8f39cac1927da82085a5361324f6f99d9e10bc0ccbd759b"
+  },
+  "elapsed_seconds": 65.84634955087677
+}
