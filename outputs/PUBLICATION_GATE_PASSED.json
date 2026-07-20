@@ -1,11 +1,13 @@
 {
   "paper": "VnA5q5jXVz",
   "status": "passed",
+  "tests_passed": true,
+  "publication_gate_passed": true,
   "claim_outcomes": {
     "claim_1": "verified",
     "claim_2": "verified",
     "claim_3": "verified"
   },
-  "evidence_bundle_sha256": "97bcee558b8629a39569e86bdcb3c7b3cb66dbcfa41f90ec8804acbf8b6b1d63",
+  "evidence_bundle_sha256": "c756da3c39c717329bd1eae5c5da627e30f3dc9f684b0a6233493e9e9de0050f",
   "source_tex_sha256": "f59c1df11bd564a79e7962f8b6d4797a65c09d9a8da99c84aeb2c27f0e79bad6"
 }

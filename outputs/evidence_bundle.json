@@ -39,8 +39,8 @@
     },
     {
       "path": "repro/src/publication_gate.py",
-      "bytes": 3632,
-      "sha256": "54fe8550b6e35b648a797b72377872a84a004c7729f0cbcebd41ed87d3540aa3"
+      "bytes": 3703,
+      "sha256": "be9aa2002d3bba848376b0c9839e1245e784fbe54327b6d97a5cb6782d8bd36b"
     },
     {
       "path": "repro/tests/test_self_training.py",
@@ -68,5 +68,5 @@
       "sha256": "e5f83933a7eb8351ee9b19cc1b96b28184ce5b95597060460c18fbb0345c280a"
     }
   ],
-  "aggregate_sha256": "57ed8379c8ebd84b980b6624a509ab5aff0222a3ffa1b53c09b756505d374851"
+  "aggregate_sha256": "9cd6b6ed90364d838d3d00bfd27c418f97b3eca794f8f6fae2cbb0aeca73f3e2"
 }

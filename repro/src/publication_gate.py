@@ -59,6 +59,8 @@ def main() -> None:
     payload = {
         "paper": "VnA5q5jXVz",
         "status": "passed",
+        "tests_passed": True,
+        "publication_gate_passed": True,
         "claim_outcomes": {"claim_1": "verified", "claim_2": "verified", "claim_3": "verified"},
         "evidence_bundle_sha256": digest("outputs/evidence_bundle.json"),
         "source_tex_sha256": source["active_tex_sha256"],
