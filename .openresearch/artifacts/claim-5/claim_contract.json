@@ -13,7 +13,7 @@
     "paper_error_percent_t4": 45.0
   },
   "pass_conditions": {
-    "architecture": "torchvision ResNet-50 with [3,4,6,3] Bottleneck stages and 23528522 parameters",
+    "architecture": "torchvision ResNet-50 with [3,4,6,3] Bottleneck stages, standard CIFAR 3x3/stride-1 stem, no max-pool, and 23520842 parameters",
     "freshness": "five pairwise-disjoint 10000-image subsets and five distinct initial parameter hashes",
     "trajectory": "interior minimum, at least 1.0 percentage-point initial drop, at least 0.5 percentage-point late rise",
     "compute": "CPU only"

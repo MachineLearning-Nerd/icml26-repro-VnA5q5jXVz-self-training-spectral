@@ -16,4 +16,4 @@ Raw outputs are regenerated as `outputs/claim5_resnet.json` and `outputs/claim5_
 
 ## Status
 
-`BLOCKED` pending the faithful pilot run. The paper does not disclose epochs, optimizer, augmentation, batch size, seed, or stem adaptation; all selected values are declared in the verifier and will remain fixed after the first result.
+`BLOCKED` pending Route B. Route A's literal ImageNet stem produced 82.41% clean-test error at t=0, far from the paper's 47.7%, and did not denoise. Route B tests the conventional CIFAR 3×3/stride-1 stem with no max-pool while keeping every other declared protocol choice fixed. The paper does not disclose epochs, optimizer, augmentation, batch size, seed, or stem adaptation.

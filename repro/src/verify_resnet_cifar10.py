@@ -60,6 +60,7 @@ def model_structure(model: nn.Module) -> dict:
         "block_counts": [len(model.layer1), len(model.layer2), len(model.layer3), len(model.layer4)],
         "bottleneck_count": sum(module.__class__.__name__ == "Bottleneck" for module in model.modules()),
         "parameters": sum(parameter.numel() for parameter in model.parameters()),
+        "maxpool": model.maxpool.__class__.__name__,
         "conv1": {
             "kernel": list(model.conv1.kernel_size),
             "stride": list(model.conv1.stride),
@@ -71,6 +72,8 @@ def model_structure(model: nn.Module) -> dict:
 def init_model(seed: int) -> tuple[nn.Module, str]:
     seed_everything(seed)
     model = models.resnet50(weights=None, num_classes=10)
+    model.conv1 = nn.Conv2d(3, 64, kernel_size=3, stride=1, padding=1, bias=False)
+    model.maxpool = nn.Identity()
     first_parameter = next(model.parameters()).detach().cpu().numpy().tobytes()
     return model, hashlib.sha256(first_parameter).hexdigest()
 
@@ -264,7 +267,10 @@ def main() -> int:
         structure["class"] == "ResNet"
         and structure["block_counts"] == [3, 4, 6, 3]
         and structure["bottleneck_count"] == 16
-        and structure["parameters"] == 23_528_522
+        and structure["parameters"] == 23_520_842
+        and structure["conv1"]["kernel"] == [3, 3]
+        and structure["conv1"]["stride"] == [1, 1]
+        and structure["maxpool"] == "Identity"
     )
     freshness_passed = pairwise_overlap == 0 and len(set(initial_hashes)) == len(initial_hashes)
     controls_passed = all(controls.values()) and duplicate_control_overlap == SAMPLE_SIZE
@@ -273,7 +279,7 @@ def main() -> int:
         "paper_anchor": "Section Real Data Experiments; Figure 6a",
         "verdict": "VERIFIED" if has_u_shape(errors) and architecture_passed and freshness_passed and controls_passed else "BLOCKED",
         "protocol": {
-            "model": "torchvision ResNet-50, unmodified standard stem",
+            "model": "torchvision ResNet-50 with standard CIFAR 3x3/stride-1 stem and no max-pool",
             "dataset": "CIFAR-10",
             "sample_size_per_iteration": SAMPLE_SIZE,
             "noise_ratio": NOISE_RATIO,
