@@ -28,9 +28,11 @@ SEED = 26_021_429
 SAMPLE_SIZE = 10_000
 NOISE_RATIO = 0.4
 GENERATIONS = 4
-EPOCHS = 15
-BATCH_SIZE = 256
+EPOCHS = 20
+BATCH_SIZE = 128
 WORKERS = 8
+CALIBRATION_ONLY = True
+MIN_CALIBRATION_ACCURACY = 0.35
 MEAN = (0.4914, 0.4822, 0.4465)
 STD = (0.2470, 0.2435, 0.2616)
 
@@ -95,7 +97,7 @@ def train_model(images: np.ndarray, labels: np.ndarray, seed: int,
                 train_transform: transforms.Compose) -> tuple[nn.Module, dict]:
     model, init_sha = init_model(seed)
     model.train()
-    optimizer = torch.optim.SGD(model.parameters(), lr=0.1, momentum=0.9, weight_decay=5e-4)
+    optimizer = torch.optim.AdamW(model.parameters(), lr=1e-3, weight_decay=5e-4)
     scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(optimizer, T_max=EPOCHS)
     criterion = nn.CrossEntropyLoss()
     train_loader = loader(images, labels, train_transform, shuffle=True, seed=seed)
@@ -226,7 +228,8 @@ def main() -> int:
     trajectory = []
     teacher: nn.Module | None = None
     initial_hashes = []
-    for generation, indices in enumerate(subsets):
+    run_subsets = subsets[:1] if CALIBRATION_ONLY else subsets
+    for generation, indices in enumerate(run_subsets):
         clean_labels = train_labels[indices]
         if generation == 0:
             fit_labels, corrupt_indices = corrupt(clean_labels, NOISE_RATIO, SEED + 17)
@@ -284,9 +287,18 @@ def main() -> int:
     )
     freshness_passed = pairwise_overlap == 0 and len(set(initial_hashes)) == len(initial_hashes)
     controls_passed = all(controls.values()) and duplicate_control_overlap == SAMPLE_SIZE
+    calibration_passed = (
+        trajectory[0]["test_accuracy"] >= MIN_CALIBRATION_ACCURACY
+        and architecture_passed
+        and freshness_passed
+        and controls_passed
+    )
     result = {
         "claim": "ResNet-50/CIFAR-10 repeated self-distillation exhibits denoising then forgetting",
         "paper_anchor": "Section Real Data Experiments; Figure 6a",
+        "mode": "teacher_calibration" if CALIBRATION_ONLY else "full_trajectory",
+        "calibration_passed": calibration_passed,
+        "minimum_calibration_accuracy": MIN_CALIBRATION_ACCURACY,
         "verdict": "VERIFIED" if has_u_shape(errors) and architecture_passed and freshness_passed and controls_passed else "BLOCKED",
         "protocol": {
             "model": "torchvision ResNet-50 with standard CIFAR 3x3/stride-1 stem and no max-pool",
@@ -296,7 +308,7 @@ def main() -> int:
             "iterations": GENERATIONS,
             "epochs_per_model": EPOCHS,
             "batch_size": BATCH_SIZE,
-            "optimizer": "SGD(lr=0.1,momentum=0.9,weight_decay=5e-4), cosine schedule",
+            "optimizer": "AdamW(lr=1e-3,weight_decay=5e-4), cosine schedule",
             "seed": SEED,
             "fresh_disjoint_subsets": True,
             "hard_pseudo_labels": True,
@@ -361,6 +373,8 @@ def main() -> int:
     print("CLAIM5_RESNET_CSV_END")
     print("CLAIM5_RESNET_JSON_SHA256=" + hashlib.sha256(output.read_bytes()).hexdigest())
     print("CLAIM5_RESNET_CSV_SHA256=" + hashlib.sha256(csv_output.read_bytes()).hexdigest())
+    if CALIBRATION_ONLY:
+        return 0 if calibration_passed else 1
     return 0 if result["verdict"] == "VERIFIED" else 1
 
 

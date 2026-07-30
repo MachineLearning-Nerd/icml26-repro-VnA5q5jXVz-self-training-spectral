@@ -24,6 +24,10 @@ def digest(relative: str) -> str:
 def main() -> None:
     subprocess.run([sys.executable, "repro/src/verify_igcv.py"], cwd=ROOT, check=True)
     subprocess.run([sys.executable, "repro/src/verify_resnet_cifar10.py"], cwd=ROOT, check=True)
+    resnet = json.loads((ROOT / "outputs/claim5_resnet.json").read_text())
+    calibration_only = resnet.get("mode") == "teacher_calibration"
+    if calibration_only:
+        require(resnet["calibration_passed"], "teacher calibration did not reach the predeclared adequacy threshold")
     result = json.loads((ROOT / "outputs/independent_verification.json").read_text())
     source = json.loads((ROOT / "sources.json").read_text())
     metadata = json.loads((ROOT / ".trackio/metadata.json").read_text())
@@ -60,20 +64,21 @@ def main() -> None:
     require((ROOT / "outputs/evidence_bundle.json").is_file(), "missing evidence bundle")
     payload = {
         "paper": "VnA5q5jXVz",
-        "status": "passed",
+        "status": "calibration_passed" if calibration_only else "passed",
         "tests_passed": True,
-        "publication_gate_passed": True,
+        "publication_gate_passed": not calibration_only,
         "claim_outcomes": {
             "claim_1": "verified",
             "claim_2": "verified",
             "claim_3": "verified",
             "claim_4": "verified",
-            "claim_5": "verified",
+            "claim_5": "blocked_calibration_only" if calibration_only else "verified",
         },
         "evidence_bundle_sha256": digest("outputs/evidence_bundle.json"),
         "source_tex_sha256": source["active_tex_sha256"],
     }
-    (ROOT / "outputs/PUBLICATION_GATE_PASSED.json").write_text(json.dumps(payload, indent=2) + "\n")
+    output_name = "CALIBRATION_GATE_PASSED.json" if calibration_only else "PUBLICATION_GATE_PASSED.json"
+    (ROOT / f"outputs/{output_name}").write_text(json.dumps(payload, indent=2) + "\n")
     print(json.dumps(payload, indent=2))
 
 
