@@ -16,6 +16,15 @@ import platform
 from pathlib import Path
 from time import perf_counter
 
+for thread_variable in (
+    "OMP_NUM_THREADS",
+    "MKL_NUM_THREADS",
+    "OPENBLAS_NUM_THREADS",
+    "NUMEXPR_NUM_THREADS",
+    "VECLIB_MAXIMUM_THREADS",
+):
+    os.environ[thread_variable] = "4"
+
 import numpy as np
 
 
@@ -28,6 +37,7 @@ def cpu_allocation() -> dict:
         "requested_flavor": "cpu-upgrade",
         "os_cpu_count": os.cpu_count(),
         "affinity_cpu_count": affinity,
+        "blas_thread_cap": 4,
         "platform": platform.platform(),
         "python": platform.python_version(),
     }
