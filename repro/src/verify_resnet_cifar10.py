@@ -13,7 +13,7 @@ from pathlib import Path
 from time import perf_counter
 
 for variable in ("OMP_NUM_THREADS", "MKL_NUM_THREADS", "OPENBLAS_NUM_THREADS", "NUMEXPR_NUM_THREADS"):
-    os.environ[variable] = "16"
+    os.environ[variable] = "64"
 
 import numpy as np
 import torch
@@ -183,7 +183,7 @@ def current_git_sha() -> str:
 
 def main() -> int:
     started = perf_counter()
-    torch.set_num_threads(16)
+    torch.set_num_threads(64)
     torch.set_num_interop_threads(1)
     seed_everything(SEED)
     train_transform = transforms.Compose([
@@ -313,7 +313,7 @@ def main() -> int:
         },
         "compute": {
             "requested_flavor": "cpu-upgrade",
-            "estimated_useful_cores": 16,
+            "estimated_useful_cores": 64,
             "os_cpu_count": os.cpu_count(),
             "affinity_cpu_count": len(os.sched_getaffinity(0)) if hasattr(os, "sched_getaffinity") else None,
             "torch_threads": torch.get_num_threads(),
