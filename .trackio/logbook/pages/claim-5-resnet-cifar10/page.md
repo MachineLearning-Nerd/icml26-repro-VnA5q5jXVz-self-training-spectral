@@ -16,4 +16,4 @@ Raw outputs are regenerated as `outputs/claim5_resnet.json` and `outputs/claim5_
 
 ## Status
 
-`BLOCKED` during teacher calibration. Route A's literal ImageNet stem produced 82.41% clean-test error at t=0. The CIFAR-stem/15-epoch SGD calibration remained near chance and was stopped before pseudo-labeling. Calibration C now tests a 20-epoch AdamW teacher against a predeclared 35% clean-accuracy non-vacuity threshold; it does not inspect a self-distillation trajectory. The paper does not disclose epochs, optimizer, augmentation, batch size, seed, or stem adaptation.
+`BLOCKED` during teacher calibration. Route A's literal ImageNet stem produced 82.41% clean-test error at t=0. The CIFAR-stem/15-epoch SGD calibration remained near chance and was stopped before pseudo-labeling. Calibration D now tests a 30-epoch small-batch SGD teacher against a predeclared 35% clean-accuracy non-vacuity threshold; it does not inspect a self-distillation trajectory. The paper does not disclose epochs, optimizer, augmentation, batch size, seed, or stem adaptation.

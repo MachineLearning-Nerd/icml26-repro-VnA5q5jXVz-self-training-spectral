@@ -28,8 +28,8 @@ SEED = 26_021_429
 SAMPLE_SIZE = 10_000
 NOISE_RATIO = 0.4
 GENERATIONS = 4
-EPOCHS = 20
-BATCH_SIZE = 128
+EPOCHS = 30
+BATCH_SIZE = 64
 WORKERS = 8
 CALIBRATION_ONLY = True
 MIN_CALIBRATION_ACCURACY = 0.35
@@ -97,7 +97,7 @@ def train_model(images: np.ndarray, labels: np.ndarray, seed: int,
                 train_transform: transforms.Compose) -> tuple[nn.Module, dict]:
     model, init_sha = init_model(seed)
     model.train()
-    optimizer = torch.optim.AdamW(model.parameters(), lr=1e-3, weight_decay=5e-4)
+    optimizer = torch.optim.SGD(model.parameters(), lr=0.025, momentum=0.9, weight_decay=5e-4)
     scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(optimizer, T_max=EPOCHS)
     criterion = nn.CrossEntropyLoss()
     train_loader = loader(images, labels, train_transform, shuffle=True, seed=seed)
@@ -308,7 +308,7 @@ def main() -> int:
             "iterations": GENERATIONS,
             "epochs_per_model": EPOCHS,
             "batch_size": BATCH_SIZE,
-            "optimizer": "AdamW(lr=1e-3,weight_decay=5e-4), cosine schedule",
+            "optimizer": "SGD(lr=0.025,momentum=0.9,weight_decay=5e-4), cosine schedule",
             "seed": SEED,
             "fresh_disjoint_subsets": True,
             "hard_pseudo_labels": True,
