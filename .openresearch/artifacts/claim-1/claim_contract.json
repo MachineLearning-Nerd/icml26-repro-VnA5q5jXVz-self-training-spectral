@@ -1,0 +1,22 @@
+{
+  "claim_id": 1,
+  "paper_anchor": "Theorem 3.2, Corollary 3.3, Figure 1b",
+  "statement": "In the paper's overparameterized spiked-covariance self-training model, the deterministic-equivalent prediction risk decomposes into a systematic signal-forgetting term that increases with iteration and a stochastic term that decreases geometrically.",
+  "assumptions": {
+    "aspect_ratio": "p/n > 1",
+    "fresh_designs": true,
+    "covariates": "Gaussian",
+    "initial_noise_only": true,
+    "signal": "aligned with covariance spike"
+  },
+  "verifier": "repro/src/verify_self_training.py",
+  "canonical_page": ".trackio/logbook/pages/claim-1-deterministic-recursion/page.md",
+  "raw_output": "outputs/independent_verification.json",
+  "pass_conditions": [
+    "finite-convolution error < 1e-10",
+    "zero bias-monotonicity violations",
+    "no-signal geometric-control error < 1e-12",
+    "paper-scale empirical/theory trajectory correlation > 0.999"
+  ],
+  "failure_behavior": "publication_gate.py raises and exits nonzero"
+}

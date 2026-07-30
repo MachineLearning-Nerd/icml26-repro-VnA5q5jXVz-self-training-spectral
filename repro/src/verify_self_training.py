@@ -11,6 +11,8 @@ import argparse
 import csv
 import hashlib
 import json
+import os
+import platform
 from pathlib import Path
 from time import perf_counter
 
@@ -18,6 +20,17 @@ import numpy as np
 
 
 ROOT = Path(__file__).resolve().parents[2]
+
+
+def cpu_allocation() -> dict:
+    affinity = len(os.sched_getaffinity(0)) if hasattr(os, "sched_getaffinity") else None
+    return {
+        "requested_flavor": "cpu-upgrade",
+        "os_cpu_count": os.cpu_count(),
+        "affinity_cpu_count": affinity,
+        "platform": platform.platform(),
+        "python": platform.python_version(),
+    }
 
 
 def deterministic_curve(spikes: np.ndarray, coeff_sq: np.ndarray, tau: float,
@@ -237,6 +250,7 @@ def main() -> None:
     csv_hash = hashlib.sha256(csv_path.read_bytes()).hexdigest()
     result = {
         "paper": "VnA5q5jXVz",
+        "compute": cpu_allocation(),
         "protocol": {
             "n": arguments.n, "p": arguments.p, "trials_per_spike": arguments.trials,
             "iterations": arguments.iterations, "noise_std": 1.0,

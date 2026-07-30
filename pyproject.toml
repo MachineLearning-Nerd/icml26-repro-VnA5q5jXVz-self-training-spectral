@@ -1,0 +1,15 @@
+[project]
+name = "self-training-spectral-reproduction"
+version = "0.1.0"
+requires-python = "==3.12.*"
+dependencies = [
+  "marimo>=0.15,<1",
+  "matplotlib>=3.10,<4",
+  "numpy==2.3.5",
+  "pytest==9.0.2",
+  "torch>=2.8,<3",
+  "torchvision>=0.23,<1",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["repro/tests"]
