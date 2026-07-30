@@ -37,6 +37,12 @@
         "children": []
       },
       {
+        "slug": "claim-5-resnet-cifar10",
+        "title": "Claim 5 - ResNet-50 on CIFAR-10",
+        "file": "pages/claim-5-resnet-cifar10/page.md",
+        "children": []
+      },
+      {
         "slug": "methods",
         "title": "Methods",
         "file": "pages/methods/page.md",

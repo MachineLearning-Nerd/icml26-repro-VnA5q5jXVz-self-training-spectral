@@ -12,8 +12,11 @@ INCLUDE = [
     "README.md", "STATUS.md", "sources.json", "source/arxiv/main_self.tex",
     "repro/requirements.txt", "repro/src/verify_self_training.py",
     "repro/src/build_evidence_bundle.py", "repro/src/publication_gate.py",
+    "repro/src/verify_igcv.py", "repro/src/verify_resnet_cifar10.py",
     "repro/tests/test_self_training.py", "outputs/independent_verification.json",
-    "outputs/risk_trajectories.csv", ".trackio/metadata.json",
+    "outputs/risk_trajectories.csv", "outputs/claim4_igcv.json",
+    "outputs/claim5_resnet.json", "outputs/claim5_resnet.csv", ".trackio/metadata.json",
+    ".trackio/logbook/pages/claim-5-resnet-cifar10/page.md",
     ".trackio/logbook/pages/conclusion/page.md",
 ]
 

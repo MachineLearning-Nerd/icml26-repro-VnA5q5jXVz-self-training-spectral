@@ -1,0 +1,28 @@
+{
+  "claim_id": 5,
+  "paper_anchor": "Section Real Data Experiments: ResNet-50 on CIFAR-10; Figure 6a",
+  "statement": "Under repeated self-distillation with fresh CIFAR-10 subsets, a ResNet-50 trained from scratch at each iteration exhibits the denoising-forgetting tradeoff: at moderate symmetric label noise eta=0.4 and n=10000, clean-test error decreases to an interior minimum and then rises by t=4.",
+  "paper_quantities": {
+    "model": "ResNet-50",
+    "dataset": "CIFAR-10",
+    "n": 10000,
+    "eta": 0.4,
+    "student_iterations": 4,
+    "paper_error_percent_t0": 47.7,
+    "paper_error_percent_t2": 43.6,
+    "paper_error_percent_t4": 45.0
+  },
+  "pass_conditions": {
+    "architecture": "torchvision ResNet-50 with [3,4,6,3] Bottleneck stages and 23528522 parameters",
+    "freshness": "five pairwise-disjoint 10000-image subsets and five distinct initial parameter hashes",
+    "trajectory": "interior minimum, at least 1.0 percentage-point initial drop, at least 0.5 percentage-point late rise",
+    "compute": "CPU only"
+  },
+  "verifier": "repro/src/verify_resnet_cifar10.py",
+  "raw_outputs": [
+    "outputs/claim5_resnet.json",
+    "outputs/claim5_resnet.csv"
+  ],
+  "canonical_page": ".trackio/logbook/pages/claim-5-resnet-cifar10/page.md",
+  "failure_behavior": "verifier exits nonzero unless every fidelity audit, destructive checker control, and trajectory condition passes"
+}
