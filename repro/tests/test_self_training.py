@@ -1,5 +1,6 @@
 import numpy as np
 
+from repro.src.check_claim5_output import trajectory_passes
 from repro.src.verify_self_training import (
     closed_form_variance,
     deterministic_curve,
@@ -54,3 +55,9 @@ def test_multispike_retention_is_strong_to_weak():
     result = spectral_simulation(n=40, p=80, trials=10, iterations=6, seed=10)
     assert result["strict_observed_ordering"]
     assert result["log_absolute_retention_correlation"] > 0.9
+
+
+def test_claim_five_checker_accepts_only_denoising_then_forgetting():
+    assert trajectory_passes([47.7, 45.5, 43.6, 44.8, 45.0])
+    assert not trajectory_passes([47.7, 46.0, 45.0, 44.0, 43.0])
+    assert not trajectory_passes([47.7, 47.7, 47.7, 47.7, 47.7])

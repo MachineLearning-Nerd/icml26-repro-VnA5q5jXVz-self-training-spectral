@@ -23,7 +23,10 @@ def digest(relative: str) -> str:
 
 def main() -> None:
     subprocess.run([sys.executable, "repro/src/verify_igcv.py"], cwd=ROOT, check=True)
-    subprocess.run([sys.executable, "repro/src/verify_resnet_cifar10.py"], cwd=ROOT, check=True)
+    producer = subprocess.run([sys.executable, "repro/src/verify_resnet_cifar10.py"], cwd=ROOT, check=False)
+    checker = subprocess.run([sys.executable, "repro/src/check_claim5_output.py"], cwd=ROOT, check=False)
+    require(producer.returncode == 0, "Claim 5 trajectory producer rejected its evidence")
+    require(checker.returncode == 0, "independent Claim 5 checker rejected the trajectory")
     resnet = json.loads((ROOT / "outputs/claim5_resnet.json").read_text())
     calibration_only = resnet.get("mode") == "teacher_calibration"
     if calibration_only:

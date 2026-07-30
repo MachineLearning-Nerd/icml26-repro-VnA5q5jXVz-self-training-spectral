@@ -31,7 +31,7 @@ GENERATIONS = 4
 EPOCHS = 20
 BATCH_SIZE = 128
 WORKERS = 8
-CALIBRATION_ONLY = True
+CALIBRATION_ONLY = False
 MIN_CALIBRATION_ACCURACY = 0.35
 MEAN = (0.4914, 0.4822, 0.4465)
 STD = (0.2470, 0.2435, 0.2616)
@@ -112,7 +112,7 @@ def train_model(images: np.ndarray, labels: np.ndarray, seed: int,
             loss = criterion(logits, batch_labels)
             loss.backward()
             optimizer.step()
-            loss_sum += float(loss) * len(batch_labels)
+            loss_sum += float(loss.detach()) * len(batch_labels)
             correct += int((logits.argmax(dim=1) == batch_labels).sum())
             total += len(batch_labels)
         scheduler.step()
@@ -353,7 +353,7 @@ def main() -> int:
         "git_sha": current_git_sha(),
         "limitations": [
             "The paper does not disclose epochs, optimizer, augmentation, batch size, seed, or stem adaptation.",
-            "This pilot uses one deterministic seed; it is not the final uncertainty estimate.",
+            "This full trajectory uses one deterministic seed; it requires descended multi-seed confirmation.",
             "Only the paper's eta=0.4 headline trajectory is tested in this route.",
         ],
     }

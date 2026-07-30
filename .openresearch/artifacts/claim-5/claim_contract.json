@@ -19,9 +19,11 @@
     "compute": "CPU only"
   },
   "verifier": "repro/src/verify_resnet_cifar10.py",
+  "independent_checker": "repro/src/check_claim5_output.py",
   "raw_outputs": [
     "outputs/claim5_resnet.json",
-    "outputs/claim5_resnet.csv"
+    "outputs/claim5_resnet.csv",
+    "outputs/claim5_independent_checker.json"
   ],
   "canonical_page": ".trackio/logbook/pages/claim-5-resnet-cifar10/page.md",
   "failure_behavior": "verifier exits nonzero unless every fidelity audit, destructive checker control, and trajectory condition passes"
