@@ -31,7 +31,7 @@ GENERATIONS = 4
 EPOCHS = 10
 BATCH_SIZE = 128
 WORKERS = 2
-CALIBRATION_ONLY = True
+CALIBRATION_ONLY = False
 MIN_CALIBRATION_ACCURACY = 0.35
 MEAN = (0.4914, 0.4822, 0.4465)
 STD = (0.2470, 0.2435, 0.2616)
@@ -310,6 +310,8 @@ def main() -> int:
             "epochs_per_model": EPOCHS,
             "batch_size": BATCH_SIZE,
             "data_loader_workers": WORKERS,
+            "persistent_workers": False,
+            "prefetch_factor": 1,
             "optimizer": "AdamW(lr=1e-3,weight_decay=5e-4), cosine schedule",
             "seed": SEED,
             "fresh_disjoint_subsets": True,
@@ -355,8 +357,8 @@ def main() -> int:
         "git_sha": current_git_sha(),
         "limitations": [
             "The paper does not disclose epochs, optimizer, augmentation, batch size, seed, or stem adaptation.",
-            "This calibration uses two non-persistent workers after eight-worker and single-process full runs ended incompletely.",
-            "This generation-0 calibration cannot verify the trajectory claim.",
+            "This full route promotes the accepted 10-epoch, two-worker FP32 calibration without changing its recipe.",
+            "This full trajectory uses one deterministic seed; it requires descended multi-seed confirmation.",
             "Only the paper's eta=0.4 headline trajectory is tested in this route.",
         ],
     }
