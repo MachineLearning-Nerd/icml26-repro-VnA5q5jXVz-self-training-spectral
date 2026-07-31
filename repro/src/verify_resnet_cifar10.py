@@ -28,10 +28,10 @@ SEED = 26_021_429
 SAMPLE_SIZE = 10_000
 NOISE_RATIO = 0.4
 GENERATIONS = 4
-EPOCHS = 20
+EPOCHS = 10
 BATCH_SIZE = 128
-WORKERS = 0
-CALIBRATION_ONLY = False
+WORKERS = 2
+CALIBRATION_ONLY = True
 MIN_CALIBRATION_ACCURACY = 0.35
 MEAN = (0.4914, 0.4822, 0.4465)
 STD = (0.2470, 0.2435, 0.2616)
@@ -88,7 +88,8 @@ def loader(images: np.ndarray, labels: np.ndarray, transform: transforms.Compose
         batch_size=BATCH_SIZE,
         shuffle=shuffle,
         num_workers=WORKERS,
-        persistent_workers=WORKERS > 0,
+        persistent_workers=False,
+        prefetch_factor=1,
         generator=generator,
     )
 
@@ -354,8 +355,8 @@ def main() -> int:
         "git_sha": current_git_sha(),
         "limitations": [
             "The paper does not disclose epochs, optimizer, augmentation, batch size, seed, or stem adaptation.",
-            "The single-process data loader replaces a stalled eight-worker parent; the full trajectory is rerun.",
-            "This full trajectory uses one deterministic seed; it requires descended multi-seed confirmation.",
+            "This calibration uses two non-persistent workers after eight-worker and single-process full runs ended incompletely.",
+            "This generation-0 calibration cannot verify the trajectory claim.",
             "Only the paper's eta=0.4 headline trajectory is tested in this route.",
         ],
     }
