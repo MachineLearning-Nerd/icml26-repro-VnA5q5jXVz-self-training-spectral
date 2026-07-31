@@ -30,7 +30,7 @@ NOISE_RATIO = 0.4
 GENERATIONS = 4
 EPOCHS = 10
 BATCH_SIZE = 128
-WORKERS = 2
+WORKERS = 8
 CALIBRATION_ONLY = True
 MIN_CALIBRATION_ACCURACY = 0.35
 MEAN = (0.4914, 0.4822, 0.4465)
@@ -355,7 +355,7 @@ def main() -> int:
         "git_sha": current_git_sha(),
         "limitations": [
             "The paper does not disclose epochs, optimizer, augmentation, batch size, seed, or stem adaptation.",
-            "This calibration uses two non-persistent workers after eight-worker and single-process full runs ended incompletely.",
+            "This calibration uses eight non-persistent workers; the rejected eight-worker parent kept workers persistent.",
             "This generation-0 calibration cannot verify the trajectory claim.",
             "Only the paper's eta=0.4 headline trajectory is tested in this route.",
         ],
