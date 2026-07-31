@@ -31,6 +31,7 @@ GENERATIONS = 4
 EPOCHS = 10
 BATCH_SIZE = 128
 WORKERS = 8
+WORKER_RECYCLE_EPOCHS = 5
 CALIBRATION_ONLY = True
 MIN_CALIBRATION_ACCURACY = 0.35
 MEAN = (0.4914, 0.4822, 0.4465)
@@ -88,7 +89,7 @@ def loader(images: np.ndarray, labels: np.ndarray, transform: transforms.Compose
         batch_size=BATCH_SIZE,
         shuffle=shuffle,
         num_workers=WORKERS,
-        persistent_workers=False,
+        persistent_workers=True,
         prefetch_factor=1,
         generator=generator,
     )
@@ -101,9 +102,18 @@ def train_model(images: np.ndarray, labels: np.ndarray, seed: int,
     optimizer = torch.optim.AdamW(model.parameters(), lr=1e-3, weight_decay=5e-4)
     scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(optimizer, T_max=EPOCHS)
     criterion = nn.CrossEntropyLoss()
-    train_loader = loader(images, labels, train_transform, shuffle=True, seed=seed)
     epoch_rows = []
+    train_loader = None
     for epoch in range(EPOCHS):
+        if epoch % WORKER_RECYCLE_EPOCHS == 0:
+            train_loader = loader(
+                images,
+                labels,
+                train_transform,
+                shuffle=True,
+                seed=seed + epoch,
+            )
+        assert train_loader is not None
         correct = 0
         total = 0
         loss_sum = 0.0
@@ -310,6 +320,7 @@ def main() -> int:
             "epochs_per_model": EPOCHS,
             "batch_size": BATCH_SIZE,
             "data_loader_workers": WORKERS,
+            "worker_recycle_epochs": WORKER_RECYCLE_EPOCHS,
             "optimizer": "AdamW(lr=1e-3,weight_decay=5e-4), cosine schedule",
             "seed": SEED,
             "fresh_disjoint_subsets": True,
@@ -355,7 +366,7 @@ def main() -> int:
         "git_sha": current_git_sha(),
         "limitations": [
             "The paper does not disclose epochs, optimizer, augmentation, batch size, seed, or stem adaptation.",
-            "This calibration uses eight non-persistent workers; the rejected eight-worker parent kept workers persistent.",
+            "Eight persistent workers are recycled every five epochs; the rejected parent kept them for the full model fit.",
             "This generation-0 calibration cannot verify the trajectory claim.",
             "Only the paper's eta=0.4 headline trajectory is tested in this route.",
         ],

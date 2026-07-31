@@ -44,6 +44,7 @@ def main() -> int:
                 and protocol["noise_ratio"] == 0.4
                 and protocol["epochs_per_model"] == 10
                 and protocol["data_loader_workers"] == 8
+                and protocol["worker_recycle_epochs"] == 5
             ),
             "resnet50_architecture": audits["architecture_passed"],
             "cpu_only": (
@@ -79,6 +80,7 @@ def main() -> int:
             and protocol["noise_ratio"] == 0.4
             and protocol["iterations"] == 4
             and protocol["data_loader_workers"] == 8
+            and protocol["worker_recycle_epochs"] == 5
             and protocol["fresh_disjoint_subsets"]
             and protocol["hard_pseudo_labels"]
             and protocol["students_trained_from_scratch"]
