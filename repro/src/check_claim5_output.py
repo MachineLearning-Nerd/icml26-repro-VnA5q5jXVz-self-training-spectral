@@ -36,6 +36,7 @@ def main() -> int:
             and protocol["sample_size_per_iteration"] == 10_000
             and protocol["noise_ratio"] == 0.4
             and protocol["iterations"] == 4
+            and protocol["data_loader_workers"] == 0
             and protocol["fresh_disjoint_subsets"]
             and protocol["hard_pseudo_labels"]
             and protocol["students_trained_from_scratch"]

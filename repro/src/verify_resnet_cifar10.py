@@ -30,7 +30,7 @@ NOISE_RATIO = 0.4
 GENERATIONS = 4
 EPOCHS = 20
 BATCH_SIZE = 128
-WORKERS = 8
+WORKERS = 0
 CALIBRATION_ONLY = False
 MIN_CALIBRATION_ACCURACY = 0.35
 MEAN = (0.4914, 0.4822, 0.4465)
@@ -308,6 +308,7 @@ def main() -> int:
             "iterations": GENERATIONS,
             "epochs_per_model": EPOCHS,
             "batch_size": BATCH_SIZE,
+            "data_loader_workers": WORKERS,
             "optimizer": "AdamW(lr=1e-3,weight_decay=5e-4), cosine schedule",
             "seed": SEED,
             "fresh_disjoint_subsets": True,
@@ -353,6 +354,7 @@ def main() -> int:
         "git_sha": current_git_sha(),
         "limitations": [
             "The paper does not disclose epochs, optimizer, augmentation, batch size, seed, or stem adaptation.",
+            "The single-process data loader replaces a stalled eight-worker parent; the full trajectory is rerun.",
             "This full trajectory uses one deterministic seed; it requires descended multi-seed confirmation.",
             "Only the paper's eta=0.4 headline trajectory is tested in this route.",
         ],
