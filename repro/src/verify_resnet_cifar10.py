@@ -32,6 +32,7 @@ EPOCHS = 10
 BATCH_SIZE = 128
 WORKERS = 2
 CALIBRATION_ONLY = True
+USE_CPU_BF16 = True
 MIN_CALIBRATION_ACCURACY = 0.35
 MEAN = (0.4914, 0.4822, 0.4465)
 STD = (0.2470, 0.2435, 0.2616)
@@ -109,8 +110,9 @@ def train_model(images: np.ndarray, labels: np.ndarray, seed: int,
         loss_sum = 0.0
         for batch_images, batch_labels in train_loader:
             optimizer.zero_grad(set_to_none=True)
-            logits = model(batch_images)
-            loss = criterion(logits, batch_labels)
+            with torch.autocast("cpu", dtype=torch.bfloat16, enabled=USE_CPU_BF16):
+                logits = model(batch_images)
+                loss = criterion(logits, batch_labels)
             loss.backward()
             optimizer.step()
             loss_sum += float(loss.detach()) * len(batch_labels)
@@ -141,7 +143,8 @@ def predict(model: nn.Module, images: np.ndarray, labels: np.ndarray,
     correct = 0
     total = 0
     for batch_images, batch_labels in loader(images, labels, eval_transform, shuffle=False, seed=seed):
-        batch_predictions = model(batch_images).argmax(dim=1)
+        with torch.autocast("cpu", dtype=torch.bfloat16, enabled=USE_CPU_BF16):
+            batch_predictions = model(batch_images).argmax(dim=1)
         predictions.append(batch_predictions.numpy())
         correct += int((batch_predictions == batch_labels).sum())
         total += len(batch_labels)
@@ -310,6 +313,7 @@ def main() -> int:
             "epochs_per_model": EPOCHS,
             "batch_size": BATCH_SIZE,
             "data_loader_workers": WORKERS,
+            "training_precision": "cpu_bfloat16_autocast" if USE_CPU_BF16 else "float32",
             "optimizer": "AdamW(lr=1e-3,weight_decay=5e-4), cosine schedule",
             "seed": SEED,
             "fresh_disjoint_subsets": True,
@@ -345,6 +349,7 @@ def main() -> int:
             "affinity_cpu_count": len(os.sched_getaffinity(0)) if hasattr(os, "sched_getaffinity") else None,
             "torch_threads": torch.get_num_threads(),
             "torch_interop_threads": torch.get_num_interop_threads(),
+            "cpu_capability": torch.backends.cpu.get_cpu_capability(),
             "cuda_available": torch.cuda.is_available(),
             "platform": platform.platform(),
             "python": platform.python_version(),
@@ -356,6 +361,7 @@ def main() -> int:
         "limitations": [
             "The paper does not disclose epochs, optimizer, augmentation, batch size, seed, or stem adaptation.",
             "This calibration uses two non-persistent workers after eight-worker and single-process full runs ended incompletely.",
+            "CPU BF16 autocast is a disclosed throughput variant and may change optimization numerics.",
             "This generation-0 calibration cannot verify the trajectory claim.",
             "Only the paper's eta=0.4 headline trajectory is tested in this route.",
         ],
