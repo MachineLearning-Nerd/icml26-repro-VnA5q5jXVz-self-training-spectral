@@ -1,5 +1,7 @@
 # Claim 3 - Spectral filter
 
+Status: `VERIFIED_SCOPED`.
+
 
 ---
 <!-- trackio-cell

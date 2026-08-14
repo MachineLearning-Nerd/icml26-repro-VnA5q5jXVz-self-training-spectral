@@ -1,5 +1,7 @@
 # Claim 1 - Deterministic recursion
 
+Status: `VERIFIED_SCOPED`.
+
 
 ---
 <!-- trackio-cell

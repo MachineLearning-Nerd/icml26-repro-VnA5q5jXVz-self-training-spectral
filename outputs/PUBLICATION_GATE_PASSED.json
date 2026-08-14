@@ -1,13 +1,7 @@
 {
   "paper": "VnA5q5jXVz",
-  "status": "passed",
-  "tests_passed": true,
-  "publication_gate_passed": true,
-  "claim_outcomes": {
-    "claim_1": "verified",
-    "claim_2": "verified",
-    "claim_3": "verified"
-  },
-  "evidence_bundle_sha256": "14ec83f88e11da7d1b46e6c51e80463a1efd54b0aaf499b92c21c6d01ea6da77",
-  "source_tex_sha256": "f59c1df11bd564a79e7962f8b6d4797a65c09d9a8da99c84aeb2c27f0e79bad6"
+  "status": "HISTORICAL_REJECTED_BASELINE",
+  "historical_publication_gate_passed": true,
+  "reason": "This marker predates the scoped/full-paper boundary audit and is retained for provenance only.",
+  "current_gate": "outputs/publication_gate.json"
 }

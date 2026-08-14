@@ -1,0 +1,39 @@
+{
+  "paper": "VnA5q5jXVz",
+  "gate_version": "scoped-v2",
+  "status": "SCOPED_PASS",
+  "strict_status": "NOT_READY",
+  "claims": {
+    "claim_1_deterministic_recursion": {
+      "status": "VERIFIED_SCOPED",
+      "evidence": "200,000 scalar cells plus independent convolution and controls"
+    },
+    "claim_2_early_stopping": {
+      "status": "VERIFIED_SCOPED",
+      "evidence": "paper-scale finite simulation agrees with theory for three spikes"
+    },
+    "claim_3_spectral_filter": {
+      "status": "VERIFIED_SCOPED",
+      "evidence": "independent four-spike random-projection simulation"
+    },
+    "claim_4_iterated_gcv": {
+      "status": "NOT_REPRODUCED",
+      "evidence": null
+    },
+    "claim_5_resnet50_cifar10": {
+      "status": "NOT_REPRODUCED",
+      "evidence": null
+    }
+  },
+  "controls": {
+    "no_signal_geometric": true,
+    "isotropic_no_u_shape": true,
+    "qr_projection_and_interpolation": true
+  },
+  "evidence": {
+    "verification_json_sha256": "766a403997b63acd519f4f01fc8e75dc0a5e255800bddd6f8286ca9d3c480c84",
+    "risk_trajectories_sha256": "b8882c8f65c8f8a9e8f39cac1927da82085a5361324f6f99d9e10bc0ccbd759b",
+    "source_tex_sha256": "f59c1df11bd564a79e7962f8b6d4797a65c09d9a8da99c84aeb2c27f0e79bad6"
+  },
+  "score_forecast": null
+}

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Create a hash-bound, public evidence manifest for the reproduction."""
+"""Create a hash-bound manifest for the public reproduction evidence."""
 from __future__ import annotations
 
 import hashlib
@@ -9,12 +9,22 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 INCLUDE = [
-    "README.md", "STATUS.md", "sources.json", "source/arxiv/main_self.tex",
-    "repro/requirements.txt", "repro/src/verify_self_training.py",
-    "repro/src/build_evidence_bundle.py", "repro/src/publication_gate.py",
-    "repro/tests/test_self_training.py", "outputs/independent_verification.json",
-    "outputs/risk_trajectories.csv", ".trackio/metadata.json",
-    ".trackio/logbook/pages/conclusion/page.md",
+    "README.md",
+    "STATUS.md",
+    "sources.json",
+    "source/arxiv/main_self.tex",
+    "repro/requirements.txt",
+    "repro/src/verify_self_training.py",
+    "repro/src/build_evidence_bundle.py",
+    "repro/src/cumulative_science_gate.py",
+    "repro/src/publication_gate.py",
+    "repro/tests/test_self_training.py",
+    "outputs/independent_verification.json",
+    "outputs/risk_trajectories.csv",
+    "docs/CLAIM_AUDIT.md",
+    "docs/BRANCH_AUDIT.md",
+    "docs/PUBLICATION_GATE.md",
+    "docs/SOURCE_AUDIT.md",
 ]
 
 
@@ -23,14 +33,18 @@ def record(relative: str) -> dict:
     if not path.is_file():
         raise FileNotFoundError(relative)
     payload = path.read_bytes()
-    return {"path": relative, "bytes": len(payload), "sha256": hashlib.sha256(payload).hexdigest()}
+    return {
+        "path": relative,
+        "bytes": len(payload),
+        "sha256": hashlib.sha256(payload).hexdigest(),
+    }
 
 
 def main() -> None:
     records = [record(relative) for relative in INCLUDE]
     manifest = {
         "paper": "VnA5q5jXVz",
-        "kind": "hash-bound local evidence bundle",
+        "kind": "hash-bound public evidence bundle",
         "records": records,
         "aggregate_sha256": hashlib.sha256(
             "\n".join(f"{item['path']}:{item['sha256']}" for item in records).encode()

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fail-closed local gate for a publication-queue candidate."""
+"""Fail-closed gate for the scoped reproduction evidence."""
 from __future__ import annotations
 
 import hashlib
@@ -22,50 +22,85 @@ def digest(relative: str) -> str:
 
 
 def main() -> None:
-    result = json.loads((ROOT / "outputs/independent_verification.json").read_text())
+    subprocess.run(
+        [sys.executable, str(ROOT / "repro/src/cumulative_science_gate.py")],
+        cwd=ROOT,
+        check=True,
+    )
+    subprocess.run(
+        [sys.executable, "-m", "pytest", "-q", "repro/tests"],
+        cwd=ROOT,
+        check=True,
+    )
+    subprocess.run(
+        [sys.executable, str(ROOT / "repro/src/build_evidence_bundle.py")],
+        cwd=ROOT,
+        check=True,
+    )
+
     source = json.loads((ROOT / "sources.json").read_text())
-    metadata = json.loads((ROOT / ".trackio/metadata.json").read_text())
-    conclusion = (ROOT / ".trackio/logbook/pages/conclusion/page.md").read_text()
-    claim_two_page = (ROOT / ".trackio/logbook/pages/claim-2-early-stopping/page.md").read_text()
-    audit = result["claim_1_deterministic_recursion"]
-    require(result["protocol"] == {
-        "n": 500, "p": 1000, "trials_per_spike": 10, "iterations": 15,
-        "noise_std": 1.0, "source_scope": "Appendix spiked-covariance protocol; clean-room minimum-norm projections",
-    }, "wrong or reduced-scale protocol")
-    require(audit["cells"] == 200000 and audit["max_recurrence_vs_closed_form_error"] < 1e-10,
-            "deterministic recursion audit failed")
-    require(all(audit[key] == 0 for key in (
-        "bias_monotonicity_violations", "convergence_condition_violations", "strong_to_weak_survival_violations")),
-        "theory-invariant violation")
-    expected_stops = {"5": 1, "25": 2, "100": 3}
-    for spike, expected in expected_stops.items():
-        claim = result["claim_2_early_stopping"][spike]
-        require(claim["theory_argmin"] == expected == claim["population_argmin"], f"early stop mismatch for s={spike}")
-        require(claim["trajectory_correlation"] > 0.999 and claim["heldout_trajectory_correlation"] > 0.999,
-                f"insufficient trajectory agreement for s={spike}")
-    spectral = result["claim_3_spectral_filter"]
-    require(spectral["trials"] == 40 and spectral["iterations"] == 10 and spectral["strict_observed_ordering"],
-            "spectral protocol/order failed")
-    require(spectral["log_absolute_retention_correlation"] > 0.99, "spectral theory agreement failed")
-    require(digest("source/arxiv/main_self.tex") == source["active_tex_sha256"], "source TeX hash mismatch")
-    require(metadata["space_id"] == "DineshAI/VnA5q5jXVz", "wrong Space target")
-    require({"icml2026-repro", "paper-VnA5q5jXVz"}.issubset(metadata["tags"]), "missing challenge tags")
-    require("FULL_GATE_READY: VnA5q5jXVz" in conclusion and '"pinned": true' in conclusion,
-            "missing pinned conclusion marker")
-    require("Paper-scale spiked protocol" in claim_two_page, "full protocol command was not captured")
-    subprocess.run([sys.executable, "-m", "pytest", "-q", "repro/tests"], cwd=ROOT, check=True)
-    subprocess.run([sys.executable, "repro/src/build_evidence_bundle.py"], cwd=ROOT, check=True)
-    require((ROOT / "outputs/evidence_bundle.json").is_file(), "missing evidence bundle")
+    cumulative = json.loads((ROOT / "outputs/CUMULATIVE_SCIENCE_GATE.json").read_text())
+    bundle = json.loads((ROOT / "outputs/evidence_bundle.json").read_text())
+    require(source["openreview_id"] == "VnA5q5jXVz", "wrong OpenReview paper")
+    require(
+        digest(source["active_tex"]) == source["active_tex_sha256"],
+        "active source TeX hash mismatch",
+    )
+    require(cumulative["status"] == "SCOPED_PASS", "scoped science gate failed")
+    expected_paths = {
+        item["path"] for item in bundle["records"]
+    }
+    require(
+        expected_paths == {
+            "README.md",
+            "STATUS.md",
+            "sources.json",
+            "source/arxiv/main_self.tex",
+            "repro/requirements.txt",
+            "repro/src/verify_self_training.py",
+            "repro/src/build_evidence_bundle.py",
+            "repro/src/cumulative_science_gate.py",
+            "repro/src/publication_gate.py",
+            "repro/tests/test_self_training.py",
+            "outputs/independent_verification.json",
+            "outputs/risk_trajectories.csv",
+            "docs/CLAIM_AUDIT.md",
+            "docs/BRANCH_AUDIT.md",
+            "docs/PUBLICATION_GATE.md",
+            "docs/SOURCE_AUDIT.md",
+        },
+        "evidence bundle manifest is incomplete or unexpected",
+    )
+    for relative in (
+        "README.md",
+        "STATUS.md",
+        "docs/CLAIM_AUDIT.md",
+        "docs/PUBLICATION_GATE.md",
+        "outputs/CUMULATIVE_SCIENCE_GATE.json",
+    ):
+        text = (ROOT / relative).read_text()
+        require("FULL_GATE_READY" not in text, f"stale full-ready marker in {relative}")
+
     payload = {
         "paper": "VnA5q5jXVz",
-        "status": "passed",
+        "gate_version": "scoped-v2",
+        "status": "SCOPED_PASS",
+        "strict_status": "NOT_READY",
+        "overall_status": "VERIFIED_SCOPED_WITH_UNREPRODUCED_COMPONENTS",
         "tests_passed": True,
-        "publication_gate_passed": True,
-        "claim_outcomes": {"claim_1": "verified", "claim_2": "verified", "claim_3": "verified"},
+        "cumulative_science_gate_passed": True,
+        "publication_gate_passed": False,
+        "claims": cumulative["claims"],
+        "unreproduced_paper_components": [
+            "iterated-GCV uniform consistency claim",
+            "ResNet-50/CIFAR-10 experiment",
+        ],
         "evidence_bundle_sha256": digest("outputs/evidence_bundle.json"),
         "source_tex_sha256": source["active_tex_sha256"],
+        "score_forecast": None,
     }
-    (ROOT / "outputs/PUBLICATION_GATE_PASSED.json").write_text(json.dumps(payload, indent=2) + "\n")
+    for relative in ("outputs/publication_gate.json", "publication_gate.json"):
+        (ROOT / relative).write_text(json.dumps(payload, indent=2) + "\n")
     print(json.dumps(payload, indent=2))
 
 

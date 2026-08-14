@@ -1,0 +1,39 @@
+{
+  "paper": "VnA5q5jXVz",
+  "gate_version": "scoped-v2",
+  "status": "SCOPED_PASS",
+  "strict_status": "NOT_READY",
+  "overall_status": "VERIFIED_SCOPED_WITH_UNREPRODUCED_COMPONENTS",
+  "tests_passed": true,
+  "cumulative_science_gate_passed": true,
+  "publication_gate_passed": false,
+  "claims": {
+    "claim_1_deterministic_recursion": {
+      "status": "VERIFIED_SCOPED",
+      "evidence": "200,000 scalar cells plus independent convolution and controls"
+    },
+    "claim_2_early_stopping": {
+      "status": "VERIFIED_SCOPED",
+      "evidence": "paper-scale finite simulation agrees with theory for three spikes"
+    },
+    "claim_3_spectral_filter": {
+      "status": "VERIFIED_SCOPED",
+      "evidence": "independent four-spike random-projection simulation"
+    },
+    "claim_4_iterated_gcv": {
+      "status": "NOT_REPRODUCED",
+      "evidence": null
+    },
+    "claim_5_resnet50_cifar10": {
+      "status": "NOT_REPRODUCED",
+      "evidence": null
+    }
+  },
+  "unreproduced_paper_components": [
+    "iterated-GCV uniform consistency claim",
+    "ResNet-50/CIFAR-10 experiment"
+  ],
+  "evidence_bundle_sha256": "98e68845a099372494617b8766256c8bb689caa79580de174881472a2739df09",
+  "source_tex_sha256": "f59c1df11bd564a79e7962f8b6d4797a65c09d9a8da99c84aeb2c27f0e79bad6",
+  "score_forecast": null
+}

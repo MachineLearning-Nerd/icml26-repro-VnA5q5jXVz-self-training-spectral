@@ -1,16 +1,16 @@
 {
   "paper": "VnA5q5jXVz",
-  "kind": "hash-bound local evidence bundle",
+  "kind": "hash-bound public evidence bundle",
   "records": [
     {
       "path": "README.md",
-      "bytes": 1619,
-      "sha256": "0d67668f38c948f65694d5ef93e33d6e9c4d871743566368f11c155b2f1299ce"
+      "bytes": 5516,
+      "sha256": "1129130b71c2f7d83000209dfbeecf5c315ba437e08132afb57aa811b9218bd6"
     },
     {
       "path": "STATUS.md",
-      "bytes": 771,
-      "sha256": "a71b068f671a5fc96785f0302d985a9a9ca40f5e225a7934db13765ac845df61"
+      "bytes": 801,
+      "sha256": "1895260fcf32d429b58ea8baf9b2c2e1e63a20566a8b35f0a3bd303d589843d7"
     },
     {
       "path": "sources.json",
@@ -34,13 +34,18 @@
     },
     {
       "path": "repro/src/build_evidence_bundle.py",
-      "bytes": 1482,
-      "sha256": "dc5cc5a414da89fc0fc3402846bb78430bf1ccd3456690b0bdefa88b27c5633c"
+      "bytes": 1621,
+      "sha256": "9d2f33867ae4a9e2ea2029797575e38d27c157bb1430379b95b85c9d4365624b"
+    },
+    {
+      "path": "repro/src/cumulative_science_gate.py",
+      "bytes": 4935,
+      "sha256": "9ab6cab019b5664ef0d0086c4cd677fa4e74ce05a3ba26245df782c533d67466"
     },
     {
       "path": "repro/src/publication_gate.py",
-      "bytes": 3703,
-      "sha256": "be9aa2002d3bba848376b0c9839e1245e784fbe54327b6d97a5cb6782d8bd36b"
+      "bytes": 3533,
+      "sha256": "c8664aeec2c442684ff5416299cb056dae31ed82210453486a7753b699c1ed0d"
     },
     {
       "path": "repro/tests/test_self_training.py",
@@ -58,15 +63,25 @@
       "sha256": "b8882c8f65c8f8a9e8f39cac1927da82085a5361324f6f99d9e10bc0ccbd759b"
     },
     {
-      "path": ".trackio/metadata.json",
-      "bytes": 670,
-      "sha256": "76823720b1cd96798c934ba5194e19c864d442abaccc4a217796a0d2a5d0de0b"
+      "path": "docs/CLAIM_AUDIT.md",
+      "bytes": 4696,
+      "sha256": "3b7910e527b929bf60f6198b31e553cfe183708624e6bd38ba2f5cd75e17da6d"
     },
     {
-      "path": ".trackio/logbook/pages/conclusion/page.md",
-      "bytes": 1070,
-      "sha256": "e5f83933a7eb8351ee9b19cc1b96b28184ce5b95597060460c18fbb0345c280a"
+      "path": "docs/BRANCH_AUDIT.md",
+      "bytes": 2968,
+      "sha256": "9eb0f77c18368a1f5f74b64e37fdc25a83a470c4d06531f9ef61643d290d2a9b"
+    },
+    {
+      "path": "docs/PUBLICATION_GATE.md",
+      "bytes": 1700,
+      "sha256": "ae9420462368d95332b83935da911b38cc6094f5b3d245ebf1de5fb2bd8acb6e"
+    },
+    {
+      "path": "docs/SOURCE_AUDIT.md",
+      "bytes": 1672,
+      "sha256": "4bb68d8ae1c5ba92bdcdd616cca81f2ea99c8f64e590ac363e0c2248c6389aa5"
     }
   ],
-  "aggregate_sha256": "04ba083c349bd87646bbfa94a8fa0c4499c3eab5c11e92ed8a4ba26d1f74e922"
+  "aggregate_sha256": "86680860f08153cae4654fed51b11da4ca4265dd0faf708b419ae659c52101dc"
 }

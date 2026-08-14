@@ -1,5 +1,7 @@
 # Claim 2 - Early stopping
 
+Status: `VERIFIED_SCOPED`.
+
 
 ---
 <!-- trackio-cell
